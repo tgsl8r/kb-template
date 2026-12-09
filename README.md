@@ -7,19 +7,19 @@ way, and how notes are tagged, linked and organised, are in
 
 ## Layout
 
-| Path           | Contents                                                           |
-|----------------|--------------------------------------------------------------------|
-| `index.md`     | Entry point; links to hubs and permanent external references       |
-| `USAGE.md`     | Rules and organising strategy for notes                            |
-| `tags.md`      | Tag registry: every allowed tag, with a definition                 |
-| `notes/`       | Handwritten notes. Flat: no subject subfolders (see USAGE.md)      |
-| `snippets/`    | Real source files (`.py`, `.sh`, `.lua`...), runnable and lintable |
-| `clips/`       | Web pages converted to Markdown (Obsidian Web Clipper)             |
-| `snapshots/`   | Faithful single-file HTML copies (SingleFile), stored via LFS      |
-| `attachments/` | Images and other files embedded in notes                           |
-| `templates/`   | Starter repos as git submodules; excluded from Obsidian search     |
-| `_templates/`  | Note templates, shared by Obsidian core Templates and obsidian.nvim|
-| `bin/`         | Helper scripts                                                     |
+| Path           | Contents                                                               |
+| -------------- | ---------------------------------------------------------------------- |
+| `index.md`     | Entry point; links to hubs and permanent external references           |
+| `USAGE.md`     | Rules and organising strategy for notes                                |
+| `tags.md`      | Tag registry: every allowed tag, with a definition                     |
+| `notes/`       | Handwritten notes. Flat: no subject subfolders (see USAGE.md)          |
+| `snippets/`    | Real source files (`.py`, `.sh`, `.lua`...), runnable and lintable     |
+| `clips/`       | Web pages converted to Markdown (Obsidian Web Clipper)                 |
+| `snapshots/`   | Faithful single-file HTML copies (SingleFile), stored via LFS          |
+| `attachments/` | Images and other files embedded in notes                               |
+| `templates/`   | Project starter repos as git submodules; excluded from Obsidian search |
+| `_templates/`  | Note templates, shared by Obsidian core Templates and obsidian.nvim    |
+| `bin/`         | Helper scripts                                                         |
 
 ## Tooling
 
@@ -27,7 +27,7 @@ Recommended command-line tools. None is required to read or write notes, but
 the capture and check workflows below assume they are installed.
 
 | Tool      | What it does                                                                    |
-|-----------|---------------------------------------------------------------------------------|
+| --------- | ------------------------------------------------------------------------------- |
 | `git`     | Version history for the vault; a safety net for bulk edits and reorganisations. |
 | `git-lfs` | Stores the large `snapshots/` HTML files outside normal git history.            |
 | `rg`      | ripgrep: fast full-text search across notes, e.g. for tags or inbound links.    |
@@ -48,10 +48,10 @@ Two extensions, available for Firefox and Chromium-based browsers, capture web
 pages into the vault. They complement each other: one gives you text to work
 with, the other a faithful record.
 
-| Extension           | What it does                                                                                                                                                        |
-|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Extension            | What it does                                                                                                                                                    |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Obsidian Web Clipper | Converts a page (or a selection) to Markdown with frontmatter and saves it to `clips/`. Use it for anything you want to search, quote, tag and link from notes. |
-| SingleFile          | Saves a complete page, images and styles included, as one self-contained HTML file. Use it to keep an exact copy of pages that may change or disappear.            |
+| SingleFile           | Saves a complete page, images and styles included, as one self-contained HTML file. Use it to keep an exact copy of pages that may change or disappear.         |
 
 For important pages, use both: the clip is what you read and link to, and its
 `snapshot:` frontmatter key points to the SingleFile copy in `snapshots/`.
