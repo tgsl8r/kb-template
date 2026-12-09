@@ -98,7 +98,7 @@ independent category, so a note can carry one tag from several of them:
 | `tool/`    | Which tool or framework? | `tool/cmake`           |
 | `topic/`   | Which concept?           | `topic/concurrency`    |
 | `hw/`      | Which hardware?          | `hw/stm32`             |
-| `project/` | Which personal project?  | `project/cpp-template` |
+| `project/` | Which personal project?  | `project/example-project` |
 
 The `area/` tags are `area/work`, `area/projects`, `area/learning` and
 `area/reference`. Every note has at least one.
