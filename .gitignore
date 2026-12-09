@@ -1,0 +1,8 @@
+# Per-device Obsidian UI state (changes constantly, never useful in git)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/plugins/*/data.json
+# Obsidian's in-vault trash, if enabled
+.trash/
+.DS_Store

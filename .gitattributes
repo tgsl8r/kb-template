@@ -1,0 +1,6 @@
+*.md  text eol=lf
+# SingleFile snapshots inline images as base64 and can be several MB each.
+# Requires git-lfs (`git lfs install`); delete this line to store them normally.
+snapshots/** filter=lfs diff=lfs merge=lfs -text
+# Keep the folder placeholder as a normal file, not an LFS pointer.
+snapshots/.gitkeep -filter -diff -merge text
