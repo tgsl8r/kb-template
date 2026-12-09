@@ -42,6 +42,21 @@ On Fedora:
     git lfs install           # once per user, enables the LFS filter
     cargo install lychee      # or a prebuilt binary from its GitHub releases
 
+### Browser extensions
+
+Two extensions, available for Firefox and Chromium-based browsers, capture web
+pages into the vault. They complement each other: one gives you text to work
+with, the other a faithful record.
+
+| Extension           | What it does                                                                                                                                                        |
+|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Obsidian Web Clipper | Converts a page (or a selection) to Markdown with frontmatter and saves it to `clips/`. Use it for anything you want to search, quote, tag and link from notes. |
+| SingleFile          | Saves a complete page, images and styles included, as one self-contained HTML file. Use it to keep an exact copy of pages that may change or disappear.            |
+
+For important pages, use both: the clip is what you read and link to, and its
+`snapshot:` frontmatter key points to the SingleFile copy in `snapshots/`.
+Setup details are under [Capture](#capture).
+
 ## Capture
 
 - Markdown clip: Obsidian Web Clipper, template saves to `clips/`.
