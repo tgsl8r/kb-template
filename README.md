@@ -24,7 +24,9 @@ way, and how notes are tagged, linked and organised, are in
 ## Tooling
 
 Recommended command-line tools. None is required to read or write notes, but
-the capture and check workflows below assume they are installed.
+the capture workflow below and the checks in USAGE.md assume they are
+installed. Example commands are in the Commands section of
+[USAGE.md](USAGE.md).
 
 | Tool      | What it does                                                                    |
 | --------- | ------------------------------------------------------------------------------- |
@@ -62,7 +64,3 @@ Setup details are under [Capture](#capture).
 - Markdown clip: Obsidian Web Clipper, template saves to `clips/`.
 - Snapshot: SingleFile, filename template `kb-inbox/{page-title}.html`, then
   `bin/kb-ingest` moves it into `snapshots/` with a normalised name.
-
-## Checks
-
-    lychee --offline .        # broken relative links

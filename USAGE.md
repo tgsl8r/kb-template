@@ -123,8 +123,8 @@ over time (`lang/c++` vs `lang/cpp`), and drift is how flat vaults fail.
 
 Tags put notes into groups. Links show *how* specific notes relate.
 
-- **Links in the prose are the strongest signal**: "this relies on
-  [memory ordering](memory-ordering.md)".
+- **Links in the prose are the strongest signal**:
+  `this relies on [memory ordering](memory-ordering.md)`.
 - **A `## Related` section at the end of a note** holds related notes that
   don't fit naturally in the prose. Label the relationship where it helps:
   "Prerequisite:", "Used by:", "Contrast with:".
@@ -153,15 +153,135 @@ Hubs replace folders as the way into a subject.
   that subject's hub. The Bookmarks section of `index.md` is only for web
   links that apply everywhere, regardless of subject.
 
-## Finding things
+## Commands
 
-- **Obsidian**: search by tag (`tag:#hw/stm32`), the backlinks pane, the graph
-  view.
-- **Shell**: `rg` across tags, links and text. For example:
-  - notes with a tag: `rg -l '^  - hw/stm32$' notes`
-  - inbound links to a note: `rg -F 'memory-ordering.md' --glob '*.md'`
-  - tags in use, by frequency:
-    `rg -IN --no-heading '^  - ' -g '*.md' notes clips | sort | uniq -c | sort -rn`
+Example commands for the tools listed in the README's Tooling section. Run
+them from the vault root.
+
+### Finding things
+
+In Obsidian: search by tag (`tag:#hw/stm32`), the backlinks pane, the graph
+view. From the shell:
+
+    # Notes with a tag
+    rg -l '^  - hw/stm32$' notes
+
+    # Notes still to triage
+    rg -l '^  - inbox$' notes clips
+
+    # Notes of a given type or status
+    rg -l '^type: hub$' notes
+    rg -l '^status: seed$' notes
+
+    # Search by subject, ignoring case
+    rg -il 'direct memory access' notes clips
+
+    # Inbound links to a note
+    rg -F 'memory-ordering.md' -g '*.md' .
+
+    # Open tasks across the vault
+    rg -n '^\s*- \[ \]' -g '*.md' .
+
+    # Tags in use, by frequency
+    rg -IN --no-heading '^  - ' -g '*.md' notes clips | sort | uniq -c | sort -rn
+
+    # Notes changed in the last week
+    fd -e md --changed-within 7d
+
+### Checking conventions
+
+    # Filenames that aren't kebab-case
+    fd -e md '[^a-z0-9.-]' notes
+
+    # Stray [[wikilinks]]
+    rg -n '\[\[' notes clips
+
+    # Empty files
+    fd --type empty
+
+    # Large snapshots
+    fd -S +5m . snapshots
+
+    # Notes with no frontmatter
+    fd -e md . notes -x sh -c 'head -n1 "$1" | grep -qx -- "---" || echo "$1"' _ {}
+
+    # Notes missing a required key
+    fd -e md . notes -x yq --front-matter=extract \
+      'select(.title == null or .created == null or .type == null or .status == null) | filename' {}
+
+    # Notes with no area/ tag
+    fd -e md . notes -x yq --front-matter=extract \
+      'select(((.tags // []) | map(select(test("^area/"))) | length) == 0) | filename' {}
+
+    # Aliases used by more than one note
+    fd -e md . notes -x yq --front-matter=extract '.aliases[]' {} | sort | uniq -d
+
+### Reading and editing frontmatter
+
+`yq` (mikefarah's v4) reads and edits frontmatter without touching the note
+body. Give it **one file per call**: with several files, `--front-matter` only
+applies to the first, and the rest are misread as whole YAML files. To query
+many notes, run it per file with `fd -x`. `fd -x` runs in parallel, so sort the
+output if order matters.
+
+    # Read a key from one note
+    yq --front-matter=extract '.tags' notes/<note>.md
+
+    # Title of every note
+    fd -e md . notes -x yq --front-matter=extract \
+      '(filename | sub("^.*/","")) + ": " + (.title // "MISSING")' {} | sort
+
+    # Count notes by type
+    fd -e md . notes -x yq --front-matter=extract '.type' {} | sort | uniq -c
+
+    # Notes with a given status
+    fd -e md . notes -x yq --front-matter=extract 'select(.status == "seed") | filename' {}
+
+    # Notes with a given alias
+    fd -e md . notes -x yq --front-matter=extract 'select(.aliases[] == "STM32 DMA") | filename' {}
+
+Edits use `-i` with `--front-matter=process`. Check the result with
+`git diff` afterwards.
+
+    # Set a key
+    yq -i --front-matter=process '.status = "draft"' notes/<note>.md
+
+    # Add a tag, without duplicating it
+    yq -i --front-matter=process '.tags += ["area/learning"] | .tags |= unique' notes/<note>.md
+
+    # Remove a tag
+    yq -i --front-matter=process 'del(.tags[] | select(. == "inbox"))' notes/<note>.md
+
+    # Rename a tag across every note
+    fd -e md . notes -x yq -i --front-matter=process \
+      '(.tags[] | select(. == "lang/c++")) = "lang/cpp"' {}
+
+### Checking links
+
+`lychee` exits with status 2 when it finds a broken link.
+
+    # Broken links between files, and links to headings that don't exist
+    lychee --offline --include-fragments \
+      --exclude-path _templates --exclude-path snapshots --exclude-path templates .
+
+    # External links too: slow, and contacts every site the notes link to
+    lychee --include-fragments notes clips index.md
+
+`--include-fragments` checks `#heading` links using GitHub-style anchors
+(`## Tags: broad categories` → `#tags-broad-categories`). It rejects
+Obsidian-style anchors such as `#Tags:%20broad%20categories`. `_templates` is
+excluded because templates contain placeholder links.
+
+### History
+
+    # History of one note, following renames
+    git log --follow -p -- notes/<note>.md
+
+    # Word-level diff, easier to read for prose
+    git diff --word-diff
+
+    # What changed in the last week
+    git log --since='1 week ago' --name-status
 
 ## Upkeep
 
